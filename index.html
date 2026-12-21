@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="seo-title">Aura Güzellik Merkezi Balıkesir | Lazer Epilasyon, Cilt Bakımı &amp; Protez Tırnak</title>
+  <meta name="description" id="seo-desc" content="Balıkesir Altıeylül ve Karesi bölgesinde uzman lazer epilasyon, Hydrafacial medikal cilt bakımı, kalıcı makyaj ve protez tırnak merkezi. İlk seansa özel %30 tanışma indirimiyle 30 saniyede randevu alın." />
+  <meta name="keywords" content="Balıkesir güzellik merkezi, Altıeylül lazer epilasyon, Bahçelievler cilt bakımı, Karesi protez tırnak, Paşaalanı güzellik salonu, Balıkesir buz lazer, Balıkesir hydrafacial" />
+  <meta name="geo.region" content="TR-10" />
+  <meta name="geo.placename" content="Balıkesir" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Google Haritalar & Arama İlk 3 Sıra İçin Otomatik BeautySalon + FAQPage Yapılandırılmış Veri (JSON-LD) -->
+  <script type="application/ld+json" id="dynamic-schema"></script>
+</head>
+<body>
+
+  <!-- ÜST DEMO GEÇİŞ ÇUBUĞU (Saha ziyaretinde esnafa 3 modülü tek dokunuşla göstermek için) -->
+  <nav class="demo-switcher" aria-label="Sistem Modülleri">
+    <button class="demo-tab active" data-view="vitrin" onclick="switchView('vitrin')">✨ 1. Müşteri Vitrini &amp; Randevu</button>
+    <button class="demo-tab" data-view="kalkan" onclick="switchView('kalkan')">⭐ 2. Banko QR Yorum Kalkanı</button>
+    <button class="demo-tab" data-view="panel" onclick="switchView('panel')">🔐 3. Salon &amp; Google Sıra Paneli</button>
+  </nav>
+
+  <!-- GELİR MOTORU 1: SON DAKİKA BOŞ KOLTUK DOLDURUCU BANT -->
+  <div id="flash-seat-banner" class="flash-banner">
+    <span class="flash-badge">🔥 Bugüne Özel Boş Koltuk</span>
+    <span id="flash-seat-text">Bugün 15:30 Cilt Bakımı / Lazer randevusu boşaldı — %25 Anlık İndirim!</span>
+    <button class="flash-btn" onclick="claimFlashSeat()">Hemen Kap (WhatsApp)</button>
+  </div>
+
+  <!-- =========================================================
+       GÖRÜNÜM 1: MÜŞTERİ VİTRİNİ & YEREL SEO SATIŞ MAKİNESİ
+       ========================================================= -->
+  <main id="view-vitrin" class="view-section active">
+    <div class="container">
+
+      <header class="site-header">
+        <div>
+          <div class="brand-title serif" id="ui-salon-name">Aura Güzellik Balıkesir</div>
+          <div class="brand-sub">
+            <span>📍</span>
+            <span id="ui-salon-district">Bahçelievler Mah. • Altıeylül / Balıkesir</span>
+          </div>
+        </div>
+        <div class="rating-pill" onclick="switchView('kalkan')" style="cursor:pointer;" title="Yorum Kalkanını Gör">
+          ★ <span id="ui-salon-rating">4.9</span> (<span id="ui-salon-reviews">68</span> Onaylı Yorum)
+        </div>
+      </header>
+
+      <!-- HERO -->
+      <section class="hero">
+        <span class="hero-tag">✨ Balıkesir'in Hijyen ve Uzmanlık Odaklı Butik Güzellik Merkezi</span>
+        <h1 id="ui-hero-title">Işıltınızı Şansa Bırakmayın; Uzman Dokunuşla Tanışın.</h1>
+        <p>Son teknoloji FDA onaylı cihazlar, kişiye özel steril bakım protokolleri ve şeffaf fiyat politikasıyla <span id="ui-salon-city-inline">Balıkesir</span> şubemizde hizmetinizdeyiz.</p>
+        <div class="hero-actions">
+          <a href="#kupon-formu" class="btn btn-primary">🎁 %30 İlk Seans Kuponunu Al</a>
+          <button class="btn btn-whatsapp" onclick="openDirectWhatsApp()">💬 WhatsApp Hızlı Fiyat Sor</button>
+        </div>
+      </section>
+
+      <!-- GÜVEN ROZETLERİ -->
+      <div class="trust-grid">
+        <div class="trust-item">
+          <strong>%100 Steril</strong>
+          <span>Tek Kullanımlık Sarf &amp; Hijyen</span>
+        </div>
+        <div class="trust-item">
+          <strong>Ücretsiz Analiz</strong>
+          <span>İşlem Öncesi Cilt &amp; Kıl Analizi</span>
+        </div>
+        <div class="trust-item">
+          <strong>30 Saniyede</strong>
+          <span>Beklemeden Hızlı Randevu</span>
+        </div>
+      </div>
+
+      <!-- GELİR MOTORU 2: İLK ZİYARET TANIŞMA KUPONU & 30 SANİYEDE WHATSAPP RANDEVU -->
+      <section id="kupon-formu" class="coupon-card">
+        <div class="coupon-header">
+          <div>
+            <h2 class="serif" style="font-size:1.3rem;">🎁 İlk Ziyarete Özel %30 Tanışma İndirimi + Ücretsiz Analiz</h2>
+            <p style="font-size:0.84rem; color:var(--espresso-muted);">Formu doldurun; indirim kodunuzla birlikte randevu talebiniz anında uzmanımızın WhatsApp ekranına düşsün.</p>
+          </div>
+          <span class="coupon-pill">KOD: TANISMA30</span>
+        </div>
+
+        <form class="booking-form" onsubmit="submitCouponBooking(event)">
+          <div class="form-group">
+            <label for="bf-name">Adınız Soyadınız</label>
+            <input type="text" id="bf-name" class="form-control" placeholder="Örn: Ayşe Yılmaz" required />
+          </div>
+          <div class="form-group">
+            <label for="bf-service">İlgilendiğiniz İşlem</label>
+            <select id="bf-service" class="form-control" required>
+              <option value="Buz Lazer Epilasyon">Buz Lazer Epilasyon (4 Mevsim Konforlu)</option>
+              <option value="Hydrafacial Medikal Cilt Bakımı">Hydrafacial Medikal Cilt Bakımı</option>
+              <option value="Protez Tırnak & Medikal Manikür">Protez Tırnak &amp; Kalıcı Oje</option>
+              <option value="İpek Kirpik & Kirpik Lifting">İpek Kirpik &amp; Kirpik Lifting</option>
+              <option value="Kalıcı Makyaj (Microblading / Dudak)">Kalıcı Makyaj &amp; Kaş Tasarımı</option>
+              <option value="Bölgesel İncelme (G5 / Lenf Drenaj)">Bölgesel İncelme &amp; Sıkılaşma</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bf-day">Tercih Ettiğiniz Gün / Saat</label>
+            <select id="bf-day" class="form-control">
+              <option value="Bugün Uygun Saat">Bugün (Uygun Saatiniz)</option>
+              <option value="Yarın Öğleden Önce">Yarın (10:00 - 13:00 arası)</option>
+              <option value="Yarın Öğleden Sonra">Yarın (13:30 - 19:00 arası)</option>
+              <option value="Bu Hafta Sonu (Cumartesi)">Bu Hafta Sonu (Cumartesi)</option>
+              <option value="Sadece Fiyat Bilgisi İstiyorum">Önce Fiyat &amp; Paket Bilgisi İstiyorum</option>
+            </select>
+          </div>
+          <div class="form-group" style="justify-content:flex-end;">
+            <button type="submit" class="btn btn-whatsapp" style="width:100%; height:44px;">
+              📲 Kuponu Onayla &amp; Randevu Al
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- HİZMETLER (Google Yerel SEO Anahtar Kelime Odaklı) -->
+      <div class="section-head">
+        <div>
+          <h2>Balıkesir Şubemizdeki Popüler Uygulamalar</h2>
+          <p>İlgilendiğiniz işlemin yanındaki butona dokunarak güncel paket fiyatını ve boş saatleri öğrenebilirsiniz.</p>
+        </div>
+      </div>
+
+      <div class="services-grid" id="services-container">
+        <!-- JS ile SEO uyumlu olarak doldurulur -->
+      </div>
+
+      <!-- GELİR MOTORU 5: ARKADAŞINI GETİR VİRAL WHATSAPP KARTI -->
+      <section class="referral-box">
+        <div style="max-width:580px;">
+          <span class="service-tag">👯‍♀️ Arkadaşını Getir Kampanyası</span>
+          <h3 class="serif" style="font-size:1.22rem; margin-bottom:4px;">Arkadaşınızla Gelin, İkiniz de 300 TL Bakım Çeki Kazanın!</h3>
+          <p style="font-size:0.85rem; color:var(--espresso-muted);">Balıkesir'deki yakın bir arkadaşınıza WhatsApp'tan davet gönderin; ilk işleminizde ikinize de anında 300 TL indirim tanımlansın.</p>
+        </div>
+        <button class="btn btn-primary" onclick="shareWithFriend()">💌 Arkadaşıma WhatsApp'tan Gönder</button>
+      </section>
+
+      <!-- GOOGLE YEREL SEO & HARİTA ÜST SIRA BLOĞU (FAQPage Schema Entegreli) -->
+      <div class="section-head">
+        <div>
+          <h2>Balıkesir Güzellik Merkezi — Sıkça Sorulan Sorular</h2>
+          <p>Altıeylül, Bahçelievler, Paşaalanı ve Karesi bölgesinden gelen danışanlarımızın en çok merak ettiği sorular.</p>
+        </div>
+      </div>
+
+      <section class="panel-card" id="local-seo-faq">
+        <div class="list-row">
+          <div class="client-meta">
+            <strong>Balıkesir'de lazer epilasyon kaç seansta sonuç verir ve yazın yapılır mı?</strong>
+            <span>4 mevsim uygulanabilen soğutmalı buz başlıklı sistemimizle kıl yapısına göre ortalama 6–8 seansta %85-90 kalıcı azalma hedeflenir. İşlem öncesi ücretsiz kıl kökü analizi yapılmaktadır.</span>
+          </div>
+        </div>
+        <div class="list-row">
+          <div class="client-meta">
+            <strong>Hydrafacial medikal cilt bakımı ne kadar sürer, hemen günlük hayata dönülür mü?</strong>
+            <span>Yaklaşık 45–60 dakika sürer; kızarıklık bırakmaz, siyah nokta ve gözenek temizliği sonrası aynı gün makyaj yapabilir veya sosyal hayatınıza devam edebilirsiniz.</span>
+          </div>
+        </div>
+        <div class="list-row">
+          <div class="client-meta">
+            <strong>Salonunuz Balıkesir'de tam olarak nerede, ulaşım ve otopark kolay mı?</strong>
+            <span id="ui-faq-location">Bahçelievler / Altıeylül merkez lokasyonumuzda hem toplu taşımayla hem özel aracınızla kolayca ulaşabileceğiniz konumdayız. Konum linkini WhatsApp hattımızdan tek tıkla isteyebilirsiniz.</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =========================================================
+       GÖRÜNÜM 2: BANKO ÜSTÜ "5 YILDIZ GOOGLE YORUM KALKANI" (QR EKRANI)
+       ========================================================= -->
+  <section id="view-kalkan" class="view-section">
+    <div class="container">
+      <div class="shield-card">
+        <span class="service-tag">📲 Banko QR Müşteri Memnuniyet &amp; Google Sıralama Kalkanı</span>
+        <h2 class="serif" id="shield-salon-name" style="font-size:1.5rem; margin-top:6px;">Aura Güzellik Balıkesir</h2>
+        <p style="font-size:0.88rem; color:var(--espresso-muted); margin-top:6px;">
+          Bugünkü bakım deneyiminizi nasıl değerlendirirsiniz? Görüşünüz bizim için çok değerli.
+        </p>
+
+        <!-- YILDIZ SEÇİMİ -->
+        <div class="stars-row" role="radiogroup" aria-label="Puan Seçimi">
+          <button class="star-btn" onclick="selectShieldStar(1)" aria-label="1 Yıldız">★</button>
+          <button class="star-btn" onclick="selectShieldStar(2)" aria-label="2 Yıldız">★</button>
+          <button class="star-btn" onclick="selectShieldStar(3)" aria-label="3 Yıldız">★</button>
+          <button class="star-btn" onclick="selectShieldStar(4)" aria-label="4 Yıldız">★</button>
+          <button class="star-btn" onclick="selectShieldStar(5)" aria-label="5 Yıldız">★</button>
+        </div>
+
+        <p id="star-prompt-hint" style="font-size:0.8rem; color:var(--espresso-muted);">Lütfen yukarıdan yıldız seçiniz (4-5 yıldız Google'a yönlendirir; 1-3 yıldız özel şikayet kalkanını açar).</p>
+
+        <!-- 4-5 YILDIZ SONUCU: ANAHTAR KELİMELİ GOOGLE HARİTA YÜKSELTİCİ -->
+        <div id="shield-pos-box" class="shield-result shield-positive hidden">
+          <strong style="color:var(--success); font-size:1rem;">🎉 Çok Teşekkür Ederiz! Sürpriz Hediyeniz Hazır:</strong>
+          <p style="font-size:0.84rem; margin:6px 0 12px;">
+            Yorumunuzu Google Haritalar'da paylaşın, bir sonraki gelişinizde <strong>Ücretsiz Kaş Vitamin / El Bakımı</strong> kazanın!
+          </p>
+
+          <!-- GOOGLE İLK 3 SIRA SIRRI: ANAHTAR KELİMELİ HAZIR YORUM YARDIMCISI -->
+          <div style="background:#fff; padding:12px; border-radius:10px; border:1px solid #ccebd8; margin-bottom:12px;">
+            <label style="font-size:0.75rem; font-weight:700; color:var(--espresso-muted); display:block; margin-bottom:5px;">
+              🚀 Bugün hangi işlemi yaptırdınız? (Google'a hızlı yapıştırmak için hazır taslak):
+            </label>
+            <select id="seo-review-service" class="form-control" style="margin-bottom:8px; font-size:0.84rem;" onchange="generateCustomerSeoReview()">
+              <option value="cilt bakımı">Hydrafacial Cilt Bakımı</option>
+              <option value="buz lazer epilasyon">Buz Lazer Epilasyon</option>
+              <option value="protez tırnak ve kalıcı oje">Protez Tırnak &amp; Kalıcı Oje</option>
+              <option value="ipek kirpik">İpek Kirpik &amp; Kaş Tasarımı</option>
+            </select>
+            <textarea id="seo-review-draft" class="form-control" rows="3" style="width:100%; font-size:0.82rem; margin-bottom:8px;"></textarea>
+            <button type="button" class="btn btn-outline-dark btn-sm" style="width:100%;" onclick="copyReviewAndGoGoogle()">
+              📋 Taslağı Kopyala &amp; Google Haritalar Yorum Ekranını Aç
+            </button>
+          </div>
+          <small style="font-size:0.74rem; color:var(--espresso-muted); display:block;">
+            *İpucu: İçinde işlem ve semt adı geçen gerçek müşteri yorumları salonu Google Haritalar'da ilk 3 sıraya taşır.
+          </small>
+        </div>
+
+        <!-- 1-3 YILDIZ SONUCU: KÖTÜ YORUM KALKANI (GOOGLE'A GİTMEZ!) -->
+        <div id="shield-neg-box" class="shield-result shield-negative hidden">
+          <strong style="color:var(--rose-dark); font-size:0.98rem;">🙏 Özür Dileriz! Hemen Telafi Etmek İsteriz</strong>
+          <p style="font-size:0.83rem; margin:6px 0 12px; color:var(--espresso-muted);">
+            Memnun kalmadığınız detayı doğrudan <strong>Salon Sahibine Özel</strong> iletin; Google'da vakit kaybetmeden bugün bizzat sizi arayıp telafi edelim.
+          </p>
+          <form onsubmit="submitPrivateComplaint(event)">
+            <input type="text" id="comp-name" class="form-control" placeholder="Adınız ve Telefonunuz" style="width:100%; margin-bottom:8px;" required />
+            <textarea id="comp-msg" class="form-control" rows="3" placeholder="Yaşadığınız aksaklığı kısaca yazınız..." style="width:100%; margin-bottom:10px;" required></textarea>
+            <button type="submit" class="btn btn-primary" style="width:100%;">🔒 Doğrudan Salon Sahibine Özel Gönder</button>
+          </form>
+          <p id="comp-saved-msg" class="hidden" style="margin-top:10px; font-size:0.83rem; color:var(--success); font-weight:700;">
+            ✓ Mesajınız doğrudan işletme sahibinin özel ekranına iletildi. En kısa sürede sizinle iletişime geçeceğiz.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       GÖRÜNÜM 3: ÜYELİKLİ SALON SAHİBİ & GOOGLE SIRALAMA PANELİ
+       ========================================================= -->
+  <section id="view-panel" class="view-section">
+    <div class="container">
+
+      <!-- ŞİFRE EKRANI (Demo PIN: 1010 - Balıkesir Plakası) -->
+      <div id="panel-login-gate" class="pin-box">
+        <span class="service-tag">🔐 Üyelikli Salon Yönetim Paneli</span>
+        <h2 class="serif" style="margin:8px 0 6px;">İşletme Sahibi Girişi</h2>
+        <p style="font-size:0.84rem; color:var(--espresso-muted); margin-bottom:16px;">
+          Demo incelemesi için Balıkesir plaka şifresini girin: <strong>1010</strong>
+        </p>
+        <form onsubmit="unlockOwnerPanel(event)" style="display:flex; gap:8px;">
+          <input type="password" id="owner-pin-input" class="form-control" placeholder="Şifre (1010)" value="1010" style="flex:1; text-align:center; font-weight:800; letter-spacing:4px;" />
+          <button type="submit" class="btn btn-primary">Giriş Yap</button>
+        </form>
+      </div>
+
+      <!-- AÇILMIŞ SALON PANELİ -->
+      <div id="panel-dashboard" class="hidden">
+
+        <!-- ROI KALKANI: 2.500 TL'Yİ ÇEREZ PARASI GÖSTEREN CANLI KAZANÇ SAYACI -->
+        <div class="roi-hero">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <span style="font-size:0.76rem; background:rgba(255,255,255,0.18); padding:4px 10px; border-radius:999px; font-weight:700;">
+                📈 Bu Ay Sistemin Salonunuza Kazandırdığı Ciro Özeti
+              </span>
+              <h2 class="serif" style="margin-top:8px; font-size:1.45rem;">Sistem Maliyetinin <span id="roi-multiplier">12.6</span> Katını Kazandırdı</h2>
+            </div>
+            <span style="font-size:0.8rem; opacity:0.9;">Aylık Abonelik: <strong>2.500 TL</strong> (Günlük 83 TL)</span>
+          </div>
+
+          <div class="roi-grid">
+            <div class="roi-stat">
+              <span>Tahmini Kurtarılan / Ek Ciro</span>
+              <strong id="roi-total-tl">31.500 TL</strong>
+            </div>
+            <div class="roi-stat">
+              <span>Önlenen Boş Koltuk &amp; Hatırlatma</span>
+              <strong id="roi-reminders-count">9 Randevu</strong>
+            </div>
+            <div class="roi-stat">
+              <span>Geri Çağrılan Uyuyan Müşteri</span>
+              <strong id="roi-recalled-count">5 Müşteri</strong>
+            </div>
+            <div class="roi-stat">
+              <span>Kalkanın Yakaladığı Şikayet</span>
+              <strong id="roi-shield-count">2 Koruma</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-grid">
+
+          <!-- MODÜL 1: SAHA SATIŞ SİLAHI — 10 SANİYEDE SALON ÖZELLEŞTİRİCİ -->
+          <div class="panel-card" style="border:2px solid var(--rose-gold);">
+            <h3>
+              <span>⚡ 10 Saniyede Salon Özelleştir (Saha Demo &amp; Kurulum Ayarı)</span>
+              <span class="badge-ok">Canlı Günceller</span>
+            </h3>
+            <p class="panel-sub">Bir güzellik merkezine girmeden önce salonun gerçek adını ve mahallesini yazıp kaydedin; tüm vitrin, Google SEO şeması ve QR kalkanı anında o salonun adına dönüşür.</p>
+            <form class="booking-form" onsubmit="saveSalonConfig(event)">
+              <div class="form-group">
+                <label>Salon Adı</label>
+                <input type="text" id="cfg-name" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Mahalle / İlçe (Yerel SEO İçin)</label>
+                <input type="text" id="cfg-district" class="form-control" placeholder="Örn: Bahçelievler Mah. • Altıeylül / Balıkesir" required />
+              </div>
+              <div class="form-group">
+                <label>Salon WhatsApp Numarası (905...)</label>
+                <input type="text" id="cfg-phone" class="form-control" placeholder="905550000000" required />
+              </div>
+              <div class="form-group">
+                <label>Google Harita Yorum Linki</label>
+                <input type="text" id="cfg-gmaps" class="form-control" placeholder="https://g.page/r/..." />
+              </div>
+              <div class="form-group" style="justify-content:flex-end; gap:8px;">
+                <button type="submit" class="btn btn-primary" style="height:44px;">💾 Tüm Sistemi Bu Salona Uygula</button>
+                <button type="button" class="btn btn-outline-dark btn-sm" onclick="copyCustomDemoLink()">🔗 Bu Salona Özel Canlı Linki Kopyala</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- MODÜL 2: SON DAKİKA BOŞ KOLTUK ACİL DOLDURUCU -->
+          <div class="panel-card">
+            <h3>
+              <span>🔥 Son Dakika Boş Koltuk Doldurucu</span>
+              <label style="font-family:inherit; font-size:0.82rem; display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" id="cfg-flash-active" onchange="toggleFlashBanner()" checked />
+                Vitrinde Aktif Göster
+              </label>
+            </h3>
+            <p class="panel-sub">Randevusunu iptal eden müşteri olduğunda o saati buraya yazın; sitenin en üstünde fırsat bandı yanar. Linki Instagram hikayenize koyup boş koltuğu 15 dakikada doldurun.</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <input type="text" id="cfg-flash-text" class="form-control" style="flex:1; min-width:240px;" />
+              <button class="btn btn-primary btn-sm" onclick="updateFlashText()">Bandı Güncelle</button>
+            </div>
+          </div>
+
+          <!-- MODÜL 3: YARINKİ RANDEVULAR & TEK TUŞ WHATSAPP HATIRLATMA -->
+          <div class="panel-card">
+            <h3>
+              <span>📅 Yarınki Randevular &amp; Boş Koltuk Önleyici Hatırlatma</span>
+              <span class="badge-warn">Unutulan Randevuyu %80 Keser</span>
+            </h3>
+            <p class="panel-sub">Yeni randevu ekleyin ve sabah tek tuşla müşterilerinize WhatsApp teyit mesajı gönderin.</p>
+
+            <form class="booking-form" onsubmit="addAppointment(event)" style="margin-bottom:16px; background:var(--bg-soft); padding:14px; border-radius:12px;">
+              <input type="text" id="ap-name" class="form-control" placeholder="Müşteri Adı (Örn: Zeynep K.)" required />
+              <input type="text" id="ap-phone" class="form-control" placeholder="Telefon (05...)" required />
+              <input type="text" id="ap-service" class="form-control" placeholder="İşlem & Saat (Yarın 14:00 Lazer)" required />
+              <button type="submit" class="btn btn-primary btn-sm">+ Randevu Ekle</button>
+            </form>
+
+            <div id="appointments-list"></div>
+          </div>
+
+          <!-- MODÜL 4: 30 GÜNDÜR GELMEYEN (UYUYAN) MÜŞTERİ GERİ ÇAĞIRMA MOTORU -->
+          <div class="panel-card">
+            <h3>
+              <span>💎 Bakım Zamanı Gelen "Uyuyan Müşteriler" (25–35 Gün)</span>
+              <span class="badge-ok">Hazır Nakit Kaynağı</span>
+            </h3>
+            <p class="panel-sub">Protez tırnak (21 gün), cilt bakımı (30 gün) ve lazer seansı (35 gün) süresi dolan müşterilerinizi tek tıkla geri çağırıp koltukları doldurun.</p>
+            <div id="sleeping-clients-list"></div>
+          </div>
+
+          <!-- MODÜL 5: GOOGLE HARİTALAR İLK 3 SIRA ASİSTANI (HAFTALIK POST & SEO YANIT) -->
+          <div class="panel-card" style="background:linear-gradient(135deg, #fffdf9 0%, #f8f1e5 100%); border-color:#e5d2b5;">
+            <h3>
+              <span>🗺️ Google Haritalar "İlk 3 Sıra" Yükseltme Asistanı</span>
+              <span class="badge-ok">Yerel SEO Motoru</span>
+            </h3>
+            <p class="panel-sub">Google Haritalar algoritması her hafta düzenli kampanya paylaşan ve müşteri yorumlarına içinde <strong>"Balıkesir + işlem adı"</strong> geçen yanıtlar veren salonları üst sıraya taşır.</p>
+
+            <div class="booking-form">
+              <div class="form-group">
+                <label>Öne Çıkarılacak Hizmet</label>
+                <select id="gseo-topic" class="form-control" onchange="generateGoogleSeoAssets()">
+                  <option value="Buz Lazer Epilasyon">Buz Lazer Epilasyon</option>
+                  <option value="Hydrafacial Medikal Cilt Bakımı">Hydrafacial Medikal Cilt Bakımı</option>
+                  <option value="Protez Tırnak ve Kalıcı Oje">Protez Tırnak ve Kalıcı Oje</option>
+                  <option value="İpek Kirpik ve Kaş Laminasyonu">İpek Kirpik ve Kaş Laminasyonu</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>1. Haftalık Google Harita Gönderisi (Post)</label>
+                <textarea id="gseo-post-out" class="form-control" rows="3" style="font-size:0.8rem;"></textarea>
+                <button type="button" class="btn btn-outline-dark btn-sm" onclick="copyTextById('gseo-post-out')">📋 Harita Gönderisini Kopyala</button>
+              </div>
+              <div class="form-group">
+                <label>2. Müşteri Yorumuna SEO Uyumlu Yanıt Şablonu</label>
+                <textarea id="gseo-reply-out" class="form-control" rows="3" style="font-size:0.8rem;"></textarea>
+                <button type="button" class="btn btn-outline-dark btn-sm" onclick="copyTextById('gseo-reply-out')">📋 SEO Yanıtını Kopyala</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- MODÜL 6: YORUM KALKANININ YAKALADIĞI OLUMSUZ GERİ BİLDİRİMLER -->
+          <div class="panel-card">
+            <h3>
+              <span>🛡️ Yorum Kalkanının Yakaladığı Özel Şikayetler</span>
+              <span class="badge-ok">Google Puanınız Korundu</span>
+            </h3>
+            <p class="panel-sub">Bankodaki QR ekranda 1-3 yıldız veren müşterilerin Google'a gitmeden doğrudan size düşen mesajları:</p>
+            <div id="complaints-list"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOBİL ALT SABİT HIZLI DÖNÜŞÜM ÇUBUĞU -->
+  <div class="mobile-sticky" id="sticky-bar">
+    <a href="#kupon-formu" class="btn btn-primary" onclick="switchView('vitrin')">🎁 %30 Kupon Al</a>
+    <button class="btn btn-whatsapp" onclick="openDirectWhatsApp()">💬 WhatsApp Randevu</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
